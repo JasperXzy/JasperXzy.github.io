@@ -11,7 +11,7 @@ interface Publication {
 	bibUrl: string;
 	abstractUrl: string;
 	pdfUrl: string;
-	codeUrl: string;
+	codeUrl?: string;
 	websiteUrl?: string;
 }
 
@@ -22,6 +22,7 @@ interface Props {
 		abstract: string;
 		pdf: string;
 		code: string;
+		codeUnavailable: string;
 		website: string;
 		websiteUnavailable: string;
 	};
@@ -99,14 +100,26 @@ const { publication, labels } = Astro.props;
 			>
 				PDF
 			</a>
-			<a
-				class="paper-button"
-				href={publication.codeUrl}
-				target="_blank"
-				rel="noopener noreferrer"
-			>
-				{labels.code}
-			</a>
+			{
+				publication.codeUrl ? (
+					<a
+						class="paper-button"
+						href={publication.codeUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						{labels.code}
+					</a>
+				) : (
+					<span
+						class="paper-button is-disabled"
+						aria-disabled="true"
+						title={labels.codeUnavailable}
+					>
+						{labels.code}
+					</span>
+				)
+			}
 			{
 				publication.websiteUrl ? (
 					<a

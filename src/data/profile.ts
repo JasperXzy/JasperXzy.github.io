@@ -22,6 +22,7 @@ export interface Profile {
 		abstract: string;
 		pdf: string;
 		code: string;
+		codeUnavailable: string;
 		website: string;
 		websiteUnavailable: string;
 		authorNote: string;
@@ -35,7 +36,7 @@ export interface Profile {
 		bibUrl: string;
 		abstractUrl: string;
 		pdfUrl: string;
-		codeUrl: string;
+		codeUrl?: string;
 		websiteUrl?: string;
 	};
 }
@@ -56,7 +57,7 @@ const publication = {
 	bibUrl: 'https://arxiv.org/bibtex/2605.09418',
 	abstractUrl: 'https://arxiv.org/abs/2605.09418',
 	pdfUrl: 'https://arxiv.org/pdf/2605.09418',
-	codeUrl: 'https://github.com/JasperXzy/MAG-VLAQ',
+	websiteUrl: 'https://jasperxzy.com/MAG-VLAQ/',
 };
 
 export const contactLinks = [
@@ -108,6 +109,7 @@ export const profile: Profile = {
 		abstract: 'Abstract',
 		pdf: 'PDF',
 		code: 'Code',
+		codeUnavailable: 'Source code coming soon',
 		website: 'Website',
 		websiteUnavailable: 'Project website coming soon',
 		authorNote: '* Equal contribution; † Corresponding author.',
